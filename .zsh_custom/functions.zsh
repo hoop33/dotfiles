@@ -275,3 +275,30 @@ function mu() {
   fi
 }
 
+
+# Add a note to a GitLab issue and close it
+function glic() {
+  if [[ $# -lt 2 ]]; then
+    echo "usage: glic <issue> <note>"
+  else
+    local issue="$1"
+    shift
+    glab issue note "$issue" -m "$*"$'\n/close'
+  fi
+}
+
+# Create a random string of arbitrary length
+function fill() {
+  local len=${1:-8}
+
+  case $len in
+    ''|*[!0-9]*)
+      echo "fill: length must be a non-negative integer: '$len'" >&2
+      return 1
+      ;;
+  esac
+
+  LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c "$len"
+  echo
+}
+
