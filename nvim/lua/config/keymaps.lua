@@ -3,7 +3,7 @@
 -- Add any additional keymaps here
 
 -- Insert UUID
-vim.keymap.set("i", "<C-u>", "<C-r>=trim(system('uuidgen'))<cr>", { noremap = true, desc = "Insert a UUID" })
+vim.keymap.set("i", "<C-u>", "<C-r>=tolower(trim(system('uuidgen')))<cr>", { noremap = true, desc = "Insert a UUID" })
 
 -- Format JSON
 vim.keymap.set("n", "<leader>json", ":%!jq<cr>", { noremap = true, desc = "Format JSON" })
